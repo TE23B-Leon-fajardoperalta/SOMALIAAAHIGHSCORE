@@ -28,39 +28,62 @@
 static (string, int) score()
 {
 
+
+
+    string lmao = "";
+
+    while (lmao.Length <= 0)
+    {
+        Console.WriteLine("skrivnamn");
+        lmao = Console.ReadLine();
+    
+    }
+
     bool lyck = false;
     int lol = 0;
 
-    string lmao = Console.ReadLine();
-
-    while (lyck != false)
+    while (lyck != true)
     {
+        Console.WriteLine("skriv ett num");
         lol = 0;
         string lol2 = Console.ReadLine();
         lyck = int.TryParse(lol2, out lol);
-        Console.WriteLine("skriv ett num");
     }
 
+
+    Console.WriteLine("______________________________");
     return (lmao, lol);
 }
 
 string name;
 int pts;
+Dictionary<string, int> poep =[];
 
 (name, pts) = score();
 
-score();
+
 
 string name1;
 int pts1;
 
 (name1, pts1) = score();
 
-score();
+
 string name2;
 int pts2;
 
 (name2, pts2) = score();
-score();
+
+
+
+poep.Add(name, pts);
+poep.Add(name1, pts1);
+poep.Add(name2, pts2);
+
+
+foreach (string key in poep.Keys)
+{
+    Console.WriteLine($"{name}: {poep[key]}");
+}
 
 Console.ReadLine();
